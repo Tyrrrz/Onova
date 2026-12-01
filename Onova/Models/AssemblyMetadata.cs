@@ -73,16 +73,14 @@ public partial class AssemblyMetadata
     public static AssemblyMetadata FromEntryAssembly()
     {
         // For most applications, the entry assembly is the entry point
-        var assembly =
-            Assembly.GetEntryAssembly()
+        var assembly = Assembly.GetEntryAssembly()
             ?? throw new InvalidOperationException("Failed to get the entry assembly.");
 
         if (!string.IsNullOrWhiteSpace(assembly.Location))
             return FromAssembly(assembly, assembly.Location);
 
         // For single-file applications, the executable is the entry point
-        var filePath =
-            Environment.ProcessPath
+        var filePath = Environment.ProcessPath
             ?? throw new InvalidOperationException(
                 "Failed to get the current process's entry point."
             );

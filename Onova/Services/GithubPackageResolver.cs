@@ -67,8 +67,7 @@ public class GithubPackageResolver(
         foreach (var releaseJson in releasesJson.EnumerateArray())
         {
             // Get release name
-            var releaseName =
-                releaseJson.GetProperty("name").GetString()
+            var releaseName = releaseJson.GetProperty("name").GetString()
                 ?? releaseJson.GetProperty("tag_name").GetString();
 
             if (string.IsNullOrWhiteSpace(releaseName))

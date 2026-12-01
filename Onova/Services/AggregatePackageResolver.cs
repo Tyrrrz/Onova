@@ -57,8 +57,7 @@ public class AggregatePackageResolver(params IReadOnlyList<IPackageResolver> res
     )
     {
         // Find a resolver that has this package version
-        var resolver =
-            await TryGetResolverForPackageAsync(version, cancellationToken)
+        var resolver = await TryGetResolverForPackageAsync(version, cancellationToken)
             ?? throw new PackageNotFoundException(version);
 
         // Download package

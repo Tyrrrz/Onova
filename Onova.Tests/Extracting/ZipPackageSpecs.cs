@@ -7,7 +7,6 @@ using AwesomeAssertions;
 using Onova.Services;
 using PowerKit;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace Onova.Tests.Extracting;
 
@@ -25,7 +24,7 @@ public class ZipPackageSpecs : IDisposable
             zip.CreateEntry(path).WriteAllBytes(data);
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_configure_packages_to_be_treated_as_zip_archives()
     {
         // Arrange

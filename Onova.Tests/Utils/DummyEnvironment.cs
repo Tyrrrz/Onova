@@ -123,10 +123,13 @@ internal class DummyEnvironment(string rootDirPath) : IDisposable
         return File.Exists(filePath) ? File.ReadAllText(filePath) : "";
     }
 
-    public async Task<string> RunDummyAsync(params IReadOnlyList<string> arguments) =>
+    public async Task<string> RunDummyAsync(
+        IReadOnlyList<string> arguments,
+        CancellationToken cancellationToken
+    ) =>
         await Cli.Wrap("dotnet")
             .WithArguments(a => a.Add(DummyFilePath).Add(arguments))
-            .ExecuteBufferedAsync();
+            .ExecuteBufferedAsync(cancellationToken);
 
     public async Task WaitUntilUpdaterExitsAsync(CancellationToken cancellationToken = default)
     {

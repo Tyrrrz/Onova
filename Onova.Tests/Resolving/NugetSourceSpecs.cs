@@ -6,7 +6,6 @@ using AwesomeAssertions;
 using Onova.Services;
 using PowerKit;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace Onova.Tests.Resolving;
 
@@ -19,7 +18,7 @@ public class NugetSourceSpecs : IDisposable
     private static NugetPackageResolver CreateNugetPackageResolver() =>
         new("https://myget.org/F/tyrrrz-test/api/v3/index.json", "OnovaTest");
 
-    [Fact]
+    [Test]
     public async Task I_can_use_a_NuGet_repository_as_a_package_source()
     {
         // Arrange
@@ -38,7 +37,7 @@ public class NugetSourceSpecs : IDisposable
         content.Should().Be("Hello world");
     }
 
-    [Fact]
+    [Test]
     public async Task When_using_a_NuGet_repository_as_a_package_source_packages_are_mapped_directly_from_NuGet_packages()
     {
         // Arrange

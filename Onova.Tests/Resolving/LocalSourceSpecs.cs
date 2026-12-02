@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using AwesomeAssertions;
 using Onova.Services;
 using PowerKit;
-using Xunit;
 
 namespace Onova.Tests.Resolving;
 
@@ -34,7 +33,7 @@ public class LocalSourceSpecs : IDisposable
             versions.ToDictionary(v => v, _ => new byte[] { 1, 2, 3, 4, 5 })
         );
 
-    [Fact]
+    [Test]
     public async Task I_can_use_a_local_directory_as_a_package_source()
     {
         // Arrange
@@ -58,7 +57,7 @@ public class LocalSourceSpecs : IDisposable
         data.Should().BeEquivalentTo(expectedData);
     }
 
-    [Fact]
+    [Test]
     public async Task When_using_a_local_directory_as_a_package_source_packages_are_mapped_from_files()
     {
         // Arrange

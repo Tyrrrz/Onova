@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 using AwesomeAssertions;
 using Onova.Services;
 using PowerKit;
-using Xunit;
 
 namespace Onova.Tests.Resolving;
 
@@ -19,7 +18,7 @@ public class WebSourceSpecs : IDisposable
             "https://raw.githubusercontent.com/Tyrrrz/OnovaTestRepo/master/TestWebPackageManifest.txt"
         );
 
-    [Fact]
+    [Test]
     public async Task I_can_use_a_custom_web_server_as_a_package_source()
     {
         // Arrange
@@ -35,7 +34,7 @@ public class WebSourceSpecs : IDisposable
         content.Should().Be("Hello world");
     }
 
-    [Fact]
+    [Test]
     public async Task When_using_a_custom_web_server_as_a_package_source_packages_are_extracted_from_a_manifest()
     {
         // Arrange

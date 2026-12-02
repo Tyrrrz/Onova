@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using AwesomeAssertions;
 using Onova.Services;
 using PowerKit;
-using Xunit;
 
 namespace Onova.Tests.Resolving;
 
@@ -34,7 +33,7 @@ public class GithubSourceSpecs : IDisposable
         return new GithubPackageResolver(httpClient, "Tyrrrz", "OnovaTestRepo", "*.onv");
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_use_a_GitHub_repository_as_a_package_source()
     {
         // Arrange
@@ -51,7 +50,7 @@ public class GithubSourceSpecs : IDisposable
         content.Should().Be("Hello world");
     }
 
-    [Fact]
+    [Test]
     public async Task When_using_a_GitHub_repository_as_a_package_source_packages_are_mapped_from_releases()
     {
         // Arrange

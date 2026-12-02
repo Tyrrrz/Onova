@@ -191,12 +191,8 @@ jobs:
     permissions:
       contents: read
 
-    env:
-      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-
     steps:
       - name: Notify Discord
-        if: ${{ env.DISCORD_WEBHOOK != '' }}
         uses: tyrrrz/action-http-request@110f1a0f0f7e91c3b2de349539249f4573c243fa # 1.1.5
         with:
           url: ${{ secrets.DISCORD_WEBHOOK }}

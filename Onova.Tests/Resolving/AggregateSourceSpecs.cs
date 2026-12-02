@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using AwesomeAssertions;
 using Onova.Services;
 using PowerKit;
-using Xunit;
 
 namespace Onova.Tests.Resolving;
 
@@ -59,7 +58,7 @@ public class AggregateSourceSpecs : IDisposable
             versions.ToDictionary(v => v, _ => new byte[] { 1, 2, 3, 4, 5 })
         );
 
-    [Fact]
+    [Test]
     public async Task I_can_use_multiple_different_package_sources_at_once()
     {
         // Arrange
@@ -83,7 +82,7 @@ public class AggregateSourceSpecs : IDisposable
         data.Should().BeEquivalentTo(expectedData);
     }
 
-    [Fact]
+    [Test]
     public async Task When_using_multiple_different_package_sources_at_once_packages_are_aggregated_from_all_sources()
     {
         // Arrange

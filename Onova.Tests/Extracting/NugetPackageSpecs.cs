@@ -7,7 +7,6 @@ using AwesomeAssertions;
 using Onova.Services;
 using PowerKit;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace Onova.Tests.Extracting;
 
@@ -29,7 +28,7 @@ public class NugetPackageSpecs : IDisposable
             zip.CreateEntry($"{rootDirPath}/{path}").WriteAllBytes(data);
     }
 
-    [Fact]
+    [Test]
     public async Task ExtractPackageAsync_Test()
     {
         // Arrange

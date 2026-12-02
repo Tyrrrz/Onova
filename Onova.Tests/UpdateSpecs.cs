@@ -1,29 +1,20 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using AwesomeAssertions;
-using Onova.Models;
 using Onova.Tests.Utils;
 using PowerKit;
 using PowerKit.Extensions;
-using Xunit;
-using Xunit.Abstractions;
+using Assembly = System.Reflection.Assembly;
+using AssemblyMetadata = Onova.Models.AssemblyMetadata;
 
 namespace Onova.Tests;
 
 public partial class UpdateSpecs : IDisposable
 {
-    private readonly ITestOutputHelper _testOutput;
-
     private TempDirectory TempDir { get; } = TempDirectory.Create();
-
-    public UpdateSpecs(ITestOutputHelper testOutput)
-    {
-        _testOutput = testOutput;
-    }
 
     public void Dispose()
     {
@@ -45,7 +36,7 @@ public partial class UpdateSpecs : IDisposable
         }
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_check_for_updates_and_get_a_higher_version_if_it_is_available()
     {
         // Arrange
@@ -87,7 +78,7 @@ public partial class UpdateSpecs : IDisposable
         result.LastVersion.Should().Be(Version.Parse("3.0"));
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_check_for_updates_and_get_nothing_if_there_is_no_higher_version_available()
     {
         // Arrange
@@ -129,7 +120,7 @@ public partial class UpdateSpecs : IDisposable
         result.LastVersion.Should().Be(updatee.Version);
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_check_for_updates_and_get_nothing_if_the_package_source_contains_no_packages()
     {
         // Arrange
@@ -166,7 +157,7 @@ public partial class UpdateSpecs : IDisposable
         result.LastVersion.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_prepare_an_update_so_that_it_can_be_installed()
     {
         // Arrange
@@ -208,7 +199,7 @@ public partial class UpdateSpecs : IDisposable
         updateManager.IsUpdatePrepared(version).Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_get_a_list_of_updates_which_are_already_prepared_to_install()
     {
         // Arrange
@@ -253,8 +244,10 @@ public partial class UpdateSpecs : IDisposable
         preparedUpdateVersions.Should().BeEquivalentTo(expectedPreparedUpdateVersions);
     }
 
-    [Fact(Timeout = 10000, Skip = "Needs rework to work on CI")]
-    public async Task I_can_install_an_update_after_preparing_it()
+    [Test, Timeout(10000), Skip("Needs rework to work on CI")]
+    public async Task I_can_install_an_update_after_preparing_it(
+        CancellationToken cancellationToken
+    )
     {
         // Arrange
         using var dummy = new DummyEnvironment(Path.Combine(TempDir.Path, "Dummy"));
@@ -273,23 +266,25 @@ public partial class UpdateSpecs : IDisposable
         dummy.Setup(baseVersion, availableVersions);
 
         // Assert (current version)
-        var oldVersion = Version.Parse(await dummy.RunDummyAsync("version"));
+        var oldVersion = Version.Parse(await dummy.RunDummyAsync(["version"], cancellationToken));
         oldVersion.Should().Be(baseVersion);
 
         // Act
-        await dummy.RunDummyAsync("update");
+        await dummy.RunDummyAsync(["update"], cancellationToken);
 
-        await Task.Delay(1000); // wait for updater to start
-        await dummy.WaitUntilUpdaterExitsAsync();
-        _testOutput.WriteLine(dummy.GetLastUpdaterLogs());
+        await Task.Delay(1000, cancellationToken); // wait for updater to start
+        await dummy.WaitUntilUpdaterExitsAsync(cancellationToken);
+        Console.WriteLine(dummy.GetLastUpdaterLogs());
 
         // Assert (version after update)
-        var newVersion = Version.Parse(await dummy.RunDummyAsync("version"));
+        var newVersion = Version.Parse(await dummy.RunDummyAsync(["version"], cancellationToken));
         newVersion.Should().Be(expectedFinalVersion);
     }
 
-    [Fact(Timeout = 10000, Skip = "Needs rework to work on CI")]
-    public async Task I_can_install_an_update_after_preparing_it_and_have_the_application_restarted_automatically()
+    [Test, Timeout(10000), Skip("Needs rework to work on CI")]
+    public async Task I_can_install_an_update_after_preparing_it_and_have_the_application_restarted_automatically(
+        CancellationToken cancellationToken
+    )
     {
         // Arrange
         using var dummy = new DummyEnvironment(Path.Combine(TempDir.Path, "Dummy"));
@@ -309,11 +304,11 @@ public partial class UpdateSpecs : IDisposable
 
         // Act
         var args = new[] { "update-and-restart", "with", "extra", "arguments" };
-        await dummy.RunDummyAsync(args);
+        await dummy.RunDummyAsync(args, cancellationToken);
 
-        await Task.Delay(1000); // wait for updater to start
-        await dummy.WaitUntilUpdaterExitsAsync();
-        _testOutput.WriteLine(dummy.GetLastUpdaterLogs());
+        await Task.Delay(1000, cancellationToken); // wait for updater to start
+        await dummy.WaitUntilUpdaterExitsAsync(cancellationToken);
+        Console.WriteLine(dummy.GetLastUpdaterLogs());
 
         // Wait until updatee has been ran a second time (we don't control this)
         while (!dummy.GetLastRunArguments(expectedFinalVersion).Any())
